@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasaw, there is no long-distance friendship</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans+Myanmar:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef0fb;--ink:#1b1f4a;--soft:#4d5388;--india:#f4a259;--burma:#3fb99a;--thread:#d6336c;--card:#ffffff;--stroke:#fbfbff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101431;--ink:#eef0ff;--soft:#a5abe0;--india:#e8913f;--burma:#4cc2a5;--thread:#ff7aa8;--card:#1a1f4a;--stroke:#101431}}
+:root[data-theme="dark"]{--bg:#101431;--ink:#eef0ff;--soft:#a5abe0;--india:#e8913f;--burma:#4cc2a5;--thread:#ff7aa8;--card:#1a1f4a;--stroke:#101431}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(70% 45% at 85% 5%,color-mix(in srgb,var(--burma) 22%,transparent),transparent),radial-gradient(60% 40% at 5% 20%,color-mix(in srgb,var(--india) 20%,transparent),transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:18px/1.65 "Fraunces",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:44px 20px 72px}
+h1{font-size:clamp(2.1rem,8vw,3.6rem);line-height:1.08;margin:0 0 16px;font-weight:700;letter-spacing:-.01em}
+.my{font-family:"Noto Sans Myanmar","Myanmar Text",sans-serif;color:var(--burma);font-size:1.3rem;margin:0 0 14px}
+.lead{color:var(--soft);max-width:34em;margin:0 0 8px}
+.mapwrap{margin:28px -8px 0}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.land-in{fill:var(--india)}.land-bu{fill:var(--burma)}
+.land-in,.land-bu{stroke:var(--stroke);stroke-width:1.5;stroke-linejoin:round}
+.thread{fill:none;stroke:var(--thread);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 8}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.6s .4s ease forwards,flow 1s 3s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0;stroke-dasharray:6 8}}
+.pin{fill:var(--card);stroke:var(--thread);stroke-width:4}
+.lbl{font:700 22px "Fraunces",Georgia,serif;fill:var(--ink)}
+.sub{font:500 15px "Fraunces",Georgia,serif;fill:var(--ink);opacity:.8}
+.heart{font-size:30px;opacity:0}
+.row{text-align:center;margin-top:20px}
+button{font:inherit;font-weight:700;background:var(--thread);color:#fff;border:0;border-radius:999px;padding:14px 30px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.reply{min-height:3.4em;text-align:center;margin:18px auto 0;max-width:30em;color:var(--ink);font-weight:500}
+.trio{display:grid;gap:14px;margin-top:48px}
+.trio p{margin:0;background:var(--card);border-left:5px solid var(--thread);padding:16px 20px;border-radius:0 14px 14px 0}
+.trio p:nth-child(2){border-color:var(--india)}.trio p:nth-child(3){border-color:var(--burma)}
+footer{margin-top:44px;text-align:center;color:var(--soft)}
+.glass{background:color-mix(in srgb,var(--card) 62%,transparent);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:20px;padding:16px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 40px color-mix(in srgb,var(--thread) 14%,transparent)}
+.clocks{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:36px;text-align:center}
+.time{font-size:1.9rem;font-weight:700;line-height:1.2}
+.cap{font-size:.9rem;color:var(--soft)}
+.mid{display:grid;align-content:center;border-color:var(--thread)}
+@media (max-width:520px){.clocks{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:3}}
+#open{background:var(--ink);color:var(--bg);margin-top:8px}
+.letter{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .9s ease,opacity .9s ease,margin .9s ease}
+.letter.open{max-height:900px;opacity:1;margin-top:20px}
+.letter .glass{padding:26px 28px;border-top:3px solid var(--india)}
+.letter p{margin:0 0 14px}
+.trio p{background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-right:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.ring{fill:none;stroke:var(--thread);stroke-width:2.5;animation:ring 2.4s ease-out infinite}
+#r2{animation-delay:1.2s}
+@keyframes ring{from{r:9px;opacity:.8}to{r:38px;opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@keyframes rflow{to{stroke-dashoffset:-19}}
+#river{stroke-dasharray:10 9;animation:rflow 2.4s linear infinite}
+main{position:relative;z-index:1}
+body.gate-on{overflow:hidden}
+.slides{position:fixed;inset:0;z-index:40;display:none;background:radial-gradient(60% 45% at 20% 10%,color-mix(in srgb,var(--thread) 22%,transparent),transparent),radial-gradient(55% 40% at 90% 90%,color-mix(in srgb,var(--burma) 24%,transparent),transparent),var(--bg);transition:opacity .9s}
+.slides.fade{opacity:0;pointer-events:none}
+.sl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px 140px;text-align:center;opacity:0;pointer-events:none;transform:translateX(60px) scale(.96);transition:opacity .7s,transform .7s}
+.sl.on{opacity:1;transform:none}
+.sl.past{transform:translateX(-60px) scale(.96)}
+.ico{font-size:76px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.sl p{font-size:clamp(1.6rem,6vw,2.5rem);line-height:1.25;font-weight:700;max-width:16em;margin:12px 0 0;color:var(--ink)}
+.sl .sm{font-size:1.05rem;font-weight:400;color:var(--soft)}
+.sctl{position:absolute;left:0;right:0;bottom:calc(32px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px}
+.dots{display:flex;gap:8px}
+.blk{margin-top:56px}
+.blk h2{font-size:1.6rem;margin:0 0 6px}
+.sm2{color:var(--soft);margin:0 0 14px}
+.env{display:grid;gap:10px}
+.ev{background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:16px;padding:14px 18px;text-align:left;font-weight:600}
+.ev.sel{border-color:var(--thread)}
+.msg{margin-top:12px;min-height:6em}
+.pop{position:relative;height:300px;border-radius:20px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--card) 50%,transparent)}
+.bub{position:absolute;width:68px;height:68px;border-radius:50%;border:0;padding:0;font-size:.75rem;font-weight:700;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),var(--thread));color:#fff;animation:fl2 4s ease-in-out infinite alternate}
+@keyframes fl2{to{transform:translateY(-16px)}}
+.bub.go{animation:none;transform:scale(1.6);opacity:0;transition:transform .25s,opacity .25s}
+.flw{position:absolute;font-size:30px;pointer-events:none;animation:up 2.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-120px);opacity:0}}
+#again{margin-top:12px}
+.cnt{margin-top:12px;font-size:1.25rem;font-weight:700;text-align:center}
+input[type=date]{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--card);color:var(--ink)}
+.words{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.my2{font-family:"Noto Sans Myanmar","Myanmar Text",sans-serif;color:var(--burma);font-weight:600}
+.dots i{width:9px;height:9px;border-radius:9px;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:width .4s,background .4s}
+.dots i.on{width:28px;background:var(--thread)}
+.skip{background:none;color:var(--soft);padding:4px 10px;font-weight:400;font-size:.95rem}
+.mus{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:60;display:none;width:48px;height:48px;padding:0;font-size:22px;line-height:1;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mus.on{animation:ring2 1.6s ease-out infinite}
+@keyframes ring2{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--thread) 45%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+.gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 45% at 80% 10%,color-mix(in srgb,var(--burma) 28%,transparent),transparent),radial-gradient(55% 40% at 10% 90%,color-mix(in srgb,var(--india) 26%,transparent),transparent),var(--bg);clip-path:circle(150% at 50% 50%);transition:clip-path 1.2s ease-in-out}
+.gate.out{clip-path:circle(0% at 50% 50%)}
+.gate h2{font-size:clamp(2rem,8vw,3.4rem);line-height:1.1;margin:0 0 10px;max-width:12em;font-weight:700;animation:pop .9s .2s both cubic-bezier(.2,1.4,.4,1)}
+.gs{color:var(--soft);min-height:1.7em;margin:0 0 28px}
+.gbtns{display:flex;gap:18px;align-items:center;justify-content:center;min-height:80px;animation:pop .9s .6s both cubic-bezier(.2,1.4,.4,1)}
+.beat{font-size:56px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+#yes{transition:transform .3s}
+#no{background:var(--ink);color:var(--bg);transition:transform .28s cubic-bezier(.3,1.6,.5,1),opacity .5s;touch-action:none}
+.fl{position:fixed;bottom:-40px;pointer-events:none;z-index:0;opacity:0;animation:rise linear forwards}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.55}100%{transform:translate(var(--dx),-115vh) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dasharray:6 8;stroke-dashoffset:0}.letter{transition:none}.ring,#river{animation:none}.fl{display:none}.beat,.gate h2,.gbtns,.ico{animation:none}.sl{transition:none}.mus.on{animation:none}.bub,.flw{animation:none}}
+</style>
+</head>
+<body class="gate-on">
+<div class="gate" id="gate" role="dialog" aria-labelledby="gt">
+  <div class="beat" aria-hidden="true">&#10084;&#65039;</div>
+  <p class="my" lang="my">သူငယ်ချင်း</p>
+  <h2 id="gt">Pasaw, are you my friend?</h2>
+  <p class="gs" id="gs" aria-live="polite">Choose carefully.</p>
+  <div class="gbtns"><button id="yes">Yes, of course</button><button id="no">No</button></div>
+</div>
+<div class="slides" id="slides" aria-live="polite">
+  <div class="sl"><div class="ico">&#127881;</div><p>You said yes. I knew it.</p><p class="sm">So now I have a few things to tell you.</p></div>
+  <div class="sl"><div class="ico">&#128205;</div><p>Bihar to Yangon is about 1,500 km.</p><p class="sm">That’s just a number on a map.</p></div>
+  <div class="sl"><div class="ico">&#128514;</div><p>No kilometer can count how many times you made me smile.</p></div>
+  <div class="sl"><div class="ico">&#128155;</div><p>When you’re angry, I’m still on your side.</p><p class="sm">Be as irritated as you need to be. I’ll wait with you.</p></div>
+  <div class="sl"><div class="ico">&#128506;&#65039;</div><p>So here’s our map, Pasaw.</p><p class="sm">Two places, one friendship.</p></div>
+  <div class="sctl"><div class="dots" id="dots"></div><button id="nx">Next</button><button class="skip" id="skip">Skip to the map</button></div>
+</div>
+<button class="mus" id="mus" aria-label="Turn the song on or off" aria-pressed="false">🎵</button>
+<main>
+  <p class="my" lang="my">သူငယ်ချင်း</p>
+  <h1>Pasaw, there is no such thing as long-distance friendship.</h1>
+  <p class="lead">India on one side, Burma on the other. The map says we’re apart. We know better.</p>
+
+  <div class="mapwrap">
+    <svg id="map" viewBox="0 0 740 680" role="img" aria-label="Map of India and Burma joined by a dotted line of friendship between two pins">
+      <path id="india" class="land-in"/>
+      <path id="burma" class="land-bu"/>
+      <path id="river" fill="none" stroke="#4aa3e0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text id="rl" font-size="13" font-style="italic" fill="#4aa3e0" font-family="Fraunces,Georgia,serif">Ayeyarwady River</text>
+      <path id="arc" class="thread draw"/>
+      <circle id="r1" class="ring" r="9"/><circle id="r2" class="ring" r="9"/>
+      <circle id="p1" class="pin" r="9"/>
+      <circle id="p2" class="pin" r="9"/>
+      <text id="t1" class="lbl">Me</text><text id="s1" class="sub">Bihar, India</text>
+      <text id="t2" class="lbl">Pasaw</text><text id="s2" class="sub">Yangon, Burma</text>
+      <text id="heart" class="heart" text-anchor="middle">&#10084;&#65039;
+        <animateMotion id="fly" begin="indefinite" dur="3s" fill="freeze"><mpath href="#arc"/></animateMotion>
+      </text>
+    </svg>
+  </div>
+
+  <div class="row"><button id="send">Send a hug across the map</button></div>
+  <p class="reply" id="reply" aria-live="polite"></p>
+
+  <div class="clocks">
+    <div class="glass"><div class="cap">Bihar right now</div><div class="time" id="c1">--:--</div><div class="cap" id="d1"></div></div>
+    <div class="glass mid"><div class="time">1 hour</div><div class="cap">apart, about 1,500 km</div></div>
+    <div class="glass"><div class="cap">Yangon right now</div><div class="time" id="c2">--:--</div><div class="cap" id="d2"></div></div>
+  </div>
+
+  <div class="row" style="margin-top:36px"><button id="open" aria-controls="letter">Open your letter</button></div>
+  <div class="letter" id="letter" aria-hidden="true"><div class="glass">
+    <p>Dear Pasaw,</p>
+    <p>When you’re angry or having a heavy day, remember that I’m only an hour behind you and a message away. Your anger doesn’t scare me, and it doesn’t make me love our friendship any less.</p>
+    <p>The Ayeyarwady keeps flowing past your city, and the same moon rises over Bihar. We’re under one sky, so we’re never really apart.</p>
+    <p style="margin:0">Always your friend,<br>from Bihar</p>
+  </div></div>
+
+  <section class="blk"><h2>Open when…</h2><p class="sm2">Tap the one that fits how you feel.</p>
+    <div class="env">
+      <button class="ev" data-m="You have every right to be angry. Breathe, drink some water, and tell me everything. I’ll listen first and I won’t judge.">&#9993;&#65039; Open when you’re angry</button>
+      <button class="ev" data-m="Home is more than a place. Think of the river by Yangon, then remember a friend in Bihar is thinking of it too.">&#9993;&#65039; Open when you miss home</button>
+      <button class="ev" data-m="The Ayeyarwady is a river and I’m a friend, and neither of us will stop flowing your way. Okay, that was a bad joke. Smile anyway.">&#9993;&#65039; Open when you need to laugh</button>
+    </div>
+    <div class="glass msg" id="emsg" aria-live="polite">Tap an envelope.</div></section>
+
+  <section class="blk"><h2>Pop the anger</h2><p class="sm2">Each bubble is something irritating. Pop them all.</p>
+    <div class="pop" id="pop"></div><p class="sm2" id="popmsg" style="margin:10px 0 0" aria-live="polite"></p>
+    <button id="again" hidden>More bubbles</button></section>
+
+  <section class="blk"><h2>Our friendship clock</h2><p class="sm2">Pick the day we became friends.</p>
+    <input type="date" id="fd" aria-label="Date we became friends">
+    <div class="glass cnt" id="cnt">Pick the date to start our clock.</div></section>
+
+  <section class="blk"><h2>Words for each other</h2><div class="words">
+    <div class="glass"><div class="cap">Friend</div><div>दोस्त (dost)</div><div class="my2" lang="my">သူငယ်ချင်း</div></div>
+    <div class="glass"><div class="cap">Hello</div><div>नमस्ते (namaste)</div><div class="my2" lang="my">မင်္ဂလာပါ</div></div>
+    <div class="glass"><div class="cap">Thank you</div><div>धन्यवाद (dhanyavaad)</div><div class="my2" lang="my">ကျေးဇူးတင်ပါတယ်</div></div>
+  </div></section>
+
+  <div class="trio">
+    <p>Maps measure kilometers. Friendship doesn’t.</p>
+    <p>Same sky, same moon, same sun. Just a different time on the clock.</p>
+    <p>You can be angry, tired or far away. I’m still right here.</p>
+  </div>
+  <footer>Made for Pasaw in Yangon, from your friend in Bihar</footer>
+</main>
+<script>
+(function(){
+  var K=21.6,C=0.93;
+  function P(lon,lat){return [20+(lon-66.5)*C*K, 20+(37-lat)*K]}
+  function path(pts){return 'M'+pts.map(function(p){var q=P(p[0],p[1]);return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z'}
+  // shared border, north to south (Arunachal tip down to Mizoram)
+  var B=[[97.4,28.3],[97.1,27.8],[96.2,27.3],[95.9,26.7],[95.2,26.0],[94.7,25.0],[94.1,23.9],[93.4,23.5],[93.1,22.7],[92.6,21.9]];
+  var Brev=B.slice().reverse();
+  var india=[[68.2,23.7],[68.9,22.3],[70.2,21.0],[71.0,20.7],[72.6,21.4],[72.8,20.0],[72.8,18.9],[73.4,17.0],[74.0,15.5],[74.6,14.0],[75.3,12.9],[76.2,10.2],[76.5,8.8],[77.5,8.1],
+    [78.1,8.8],[79.2,10.3],[79.8,11.4],[80.2,13.1],[80.1,15.0],[81.7,16.3],[83.3,17.7],[84.8,19.2],[86.5,20.3],[87.0,21.5],[88.1,21.7],
+    [88.7,22.3],[88.9,23.2],[88.4,24.0],[88.1,24.5],[88.5,25.2],[88.3,26.2],[89.7,26.0],[89.9,25.3],[91.0,25.15],[92.0,25.1],[92.4,24.6],[92.3,23.5],[91.5,23.2],[91.9,22.6]]
+    .concat(Brev,
+    [[96.6,29.2],[95.3,29.1],[94.2,29.1],[93.2,28.6],[92.1,27.8],[92.1,26.9],[89.0,26.7],[88.9,27.3],[88.1,27.9],[88.0,27.2],[87.3,26.4],[85.8,26.6],[84.7,27.0],[83.5,27.4],[81.9,28.2],[80.1,28.8],[80.2,30.2],[79.0,31.0],[78.7,32.5],[79.5,33.2],[79.0,34.4],[77.8,35.4],[76.0,35.8],[74.4,35.0],[74.4,34.0],[74.5,32.8],[74.6,31.9],[74.5,31.0],[73.9,30.4],[73.0,29.9],[72.3,28.7],[70.8,28.0],[70.1,26.5],[70.0,25.3],[69.0,24.2]]);
+  var burma=B.concat(
+    [[92.4,21.4],[92.2,20.8],[92.6,20.0],[93.3,19.2],[93.8,18.5],[94.2,16.0],[95.2,15.7],[96.0,16.3],[96.2,16.5],[97.5,16.5],[97.7,15.8],[97.8,15.3],[98.1,14.0],[98.5,12.2],[98.6,10.5],[98.5,9.9],
+    [99.0,10.9],[99.2,11.5],[99.4,12.6],[99.1,13.8],[98.6,14.5],[98.9,15.0],[98.5,15.7],[98.0,16.9],[98.5,18.2],[98.9,19.3],[99.5,20.0],[100.1,20.4],[100.7,20.8],[101.1,21.3],[100.1,22.3],[99.2,22.1],[99.0,22.8],[98.6,23.8],[98.7,25.0],[98.0,25.3],[98.6,25.9],[98.7,27.0],[98.3,27.6]]);
+  document.getElementById('india').setAttribute('d',path(india));
+  document.getElementById('burma').setAttribute('d',path(burma));
+  var rv=[[97.4,25.5],[97.2,24.3],[96.4,24.0],[96.1,22.8],[96.0,21.9],[95.2,20.6],[95.0,19.6],[95.2,18.6],[95.3,17.5],[95.3,16.6],[95.0,15.9]];
+  document.getElementById('river').setAttribute('d',rv.map(function(p,j){var q=P(p[0],p[1]);return (j?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(''));
+  var rp=P(95.7,19.9),rl=document.getElementById('rl');rl.setAttribute('x',rp[0]);rl.setAttribute('y',rp[1]);
+  var a=P(85.1,25.6),b=P(96.16,16.87);
+  var mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-150;
+  document.getElementById('arc').setAttribute('d','M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1]);
+  function put(id,x,y){var e=document.getElementById(id);e.setAttribute('cx',x);e.setAttribute('cy',y)}
+  put('p1',a[0],a[1]);put('p2',b[0],b[1]);put('r1',a[0],a[1]);put('r2',b[0],b[1]);
+  function txt(id,x,y){var e=document.getElementById(id);e.setAttribute('x',x);e.setAttribute('y',y)}
+  txt('t1',a[0]-70,a[1]+30);txt('s1',a[0]-70,a[1]+50);
+  txt('t2',b[0]-20,b[1]+36);txt('s2',b[0]-20,b[1]+56);
+  var msgs=['Delivered. Distance travelled: zero.','It arrived. Hugs don’t need a visa.','Safe landing. Pasaw, you’re not alone.'],i=0;
+  document.getElementById('send').addEventListener('click',function(){
+    var h=document.getElementById('heart'),f=document.getElementById('fly');
+    h.style.opacity=1;
+    try{f.beginElement()}catch(e){}
+    var r=document.getElementById('reply');r.textContent='';
+    setTimeout(function(){r.textContent=msgs[i++%msgs.length];hearts(18,true)},3000);
+  });
+  var tz=[['c1','d1','Asia/Kolkata'],['c2','d2','Asia/Yangon']];
+  function tick(){try{var n=new Date();tz.forEach(function(z){
+    var t=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z[2]});
+    var h=+t.slice(0,2);
+    document.getElementById(z[0]).textContent=t;
+    document.getElementById(z[1]).textContent=h<5?'late night':h<12?'morning':h<17?'afternoon':h<21?'evening':'night';
+  })}catch(e){}}
+  tick();setInterval(tick,20000);
+  var cols=['#ff7aa8','#f4a259','#4cc2a5'];
+  function hearts(n,burst){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    for(var k=0;k<n;k++){
+      var s=document.createElement('span');s.className='fl';s.textContent=k%3?'\u2665':'\u2726';
+      s.style.left=(burst?30+Math.random()*40:Math.random()*100)+'vw';
+      s.style.color=cols[k%3];s.style.fontSize=(14+Math.random()*18)+'px';
+      s.style.setProperty('--dx',(Math.random()*80-40)+'px');
+      var d=burst?3+Math.random()*3:9+Math.random()*9;
+      s.style.animationDuration=d+'s';s.style.animationDelay=(burst?Math.random()*.8:Math.random()*6)+'s';
+      document.body.appendChild(s);
+      setTimeout(function(e){e.remove()}.bind(null,s),(d+8)*1000);
+    }
+  }
+  hearts(10,false);setInterval(function(){hearts(3,false)},7000);
+  var gate=document.getElementById('gate'),yes=document.getElementById('yes'),no=document.getElementById('no'),gs=document.getElementById('gs');
+  var tx=0,ty=0,dodges=0,said=['Choose carefully.','Nice try.','The No button is shy.','Still trying? It is very fast.','It really does not want to be pressed.','Okay, it is tired. Press Yes.'];
+  function dodge(px,py){
+    var r=no.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,w=r.width,h=r.height,nx,ny,t=0;
+    do{nx=16+Math.random()*Math.max(1,vw-w-32);ny=16+Math.random()*Math.max(1,vh-h-32);t++}
+    while(t<40&&Math.hypot(nx+w/2-px,ny+h/2-py)<220);
+    tx+=nx-r.left;ty+=ny-r.top;
+    no.style.transform='translate('+tx+'px,'+ty+'px) rotate('+(Math.random()*30-15)+'deg)';
+    dodges++;
+    gs.textContent=dodges>=12?'The No button has left the chat.':said[Math.min(dodges,said.length-1)];
+    yes.style.transform='scale('+Math.min(1+dodges*.07,1.6)+')';
+    if(dodges>=12){no.style.opacity=0;no.style.pointerEvents='none'}
+  }
+  gate.addEventListener('pointermove',function(e){
+    var r=no.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<Math.max(r.width,r.height)/2+60)dodge(e.clientX,e.clientY);
+  });
+  no.addEventListener('pointerdown',function(e){e.preventDefault();dodge(e.clientX,e.clientY)});
+  no.addEventListener('click',function(e){e.preventDefault();dodge(innerWidth/2,innerHeight/2)});
+  no.addEventListener('focus',function(){dodge(innerWidth/2,innerHeight/2)});
+  yes.addEventListener('click',function(){
+    gs.textContent='I knew it.';
+    gate.classList.add('out');slides.style.display='flex';sopen=true;show(0);nx.focus({preventScroll:true});mus.style.display='block';musicOn();
+    hearts(26,true);
+    
+    setTimeout(function(){gate.style.display='none'},1300);
+  });
+  var slides=document.getElementById('slides'),sls=[].slice.call(slides.querySelectorAll('.sl')),dots=document.getElementById('dots'),nx=document.getElementById('nx'),cur=0,sopen=false,sx=0;
+  sls.forEach(function(){dots.appendChild(document.createElement('i'))});
+  // original soft melody, made live with Web Audio
+  var PADS=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]],BASS=[130.81,110,87.31,98],
+  MEL=[[659.25,0,587.33,523.25,0,392,0,0],[440,0,523.25,659.25,0,587.33,0,0],[523.25,0,440,349.23,0,440,0,0],[493.88,0,587.33,493.88,0,392,0,0]],
+  ac=null,master=null,timer=null,nextT=0,bar=0,playing=false,mus=document.getElementById('mus');
+  function tone(f,t,d,type,v){var o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+  function sched(){while(nextT<ac.currentTime+1.2){var b=bar%4,t=nextT;
+    PADS[b].forEach(function(f){tone(f,t,3.4,'triangle',.05)});
+    tone(BASS[b],t,1.6,'sine',.12);
+    MEL[b].forEach(function(f,k){if(f)tone(f,t+k*.4,1.1,'sine',.09)});
+    nextT+=3.2;bar++}}
+  function musicOn(){try{
+    if(!ac){var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination)}
+    ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(.8,ac.currentTime+.5);
+    if(!timer){nextT=ac.currentTime+.15;sched();timer=setInterval(sched,300)}
+    playing=true;mus.classList.add('on');mus.setAttribute('aria-pressed','true');mus.textContent='\uD83C\uDFB5'}catch(e){}}
+  function musicOff(){try{playing=false;clearInterval(timer);timer=null;
+    master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.4);
+    setTimeout(function(){if(!playing)ac.suspend()},500);
+    mus.classList.remove('on');mus.setAttribute('aria-pressed','false');mus.textContent='\uD83D\uDD07'}catch(e){}}
+  mus.addEventListener('click',function(){playing?musicOff():musicOn()});
+  document.addEventListener('visibilitychange',function(){if(!ac||!playing)return;if(document.hidden)ac.suspend();else ac.resume()});
+  function show(n){cur=n;sls.forEach(function(s,k){s.classList.toggle('on',k===n);s.classList.toggle('past',k<n)});[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===n)});nx.textContent=n===sls.length-1?'See our map':'Next'}
+  function finish(){if(!sopen)return;sopen=false;slides.classList.add('fade');document.body.classList.remove('gate-on');hearts(26,true);
+    setTimeout(function(){var ar=document.getElementById('arc');ar.classList.remove('draw');void ar.getBoundingClientRect();ar.classList.add('draw')},500);
+    setTimeout(function(){slides.style.display='none'},1000)}
+  function next(){if(!sopen)return;if(cur<sls.length-1)show(cur+1);else finish()}
+  nx.addEventListener('click',next);
+  document.getElementById('skip').addEventListener('click',finish);
+  document.addEventListener('keydown',function(e){if(!sopen)return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&cur>0)show(cur-1)});
+  slides.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  slides.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-50)next();else if(dx>50&&cur>0)show(cur-1)});
+  [].forEach.call(document.querySelectorAll('.ev'),function(b){b.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('.ev'),function(x){x.classList.remove('sel')});b.classList.add('sel');
+    document.getElementById('emsg').textContent=b.getAttribute('data-m')})});
+  var popBox=document.getElementById('pop'),pm=document.getElementById('popmsg'),again=document.getElementById('again'),left=0,
+  wds=['traffic','rude people','noise','bad day','tired','stress','deadlines','heat'];
+  function fill(){popBox.innerHTML='';left=wds.length;pm.textContent='';again.hidden=true;
+    wds.forEach(function(w,k){var b=document.createElement('button');b.className='bub';b.textContent=w;
+      b.style.left=(4+(k%4)*24+Math.random()*3)+'%';b.style.top=(8+Math.floor(k/4)*44+Math.random()*10)+'%';
+      b.style.animationDelay=(-Math.random()*3)+'s';
+      b.addEventListener('click',function(){b.classList.add('go');b.disabled=true;
+        var f=document.createElement('span');f.className='flw';f.textContent='\uD83C\uDF38';f.style.left=b.style.left;f.style.top=b.style.top;popBox.appendChild(f);
+        setTimeout(function(){f.remove()},2300);
+        try{if(ac&&playing)tone(500+Math.random()*400,ac.currentTime,.15,'sine',.15)}catch(e){}
+        setTimeout(function(){b.remove()},300);left--;
+        if(!left){pm.textContent='All gone. Feel lighter? One slow breath out.';again.hidden=false}});
+      popBox.appendChild(b)})}
+  again.addEventListener('click',fill);fill();
+  var fd=document.getElementById('fd'),cnt=document.getElementById('cnt'),since=null;
+  fd.max=new Date().toISOString().slice(0,10);
+  try{var sv=localStorage.getItem('fd');if(sv){fd.value=sv;since=new Date(sv+'T00:00:00')}}catch(e){}
+  fd.addEventListener('change',function(){since=fd.value?new Date(fd.value+'T00:00:00'):null;try{localStorage.setItem('fd',fd.value)}catch(e){}ct()});
+  function ct(){if(!since||isNaN(since)){cnt.textContent='Pick the date to start our clock.';return}
+    var ms=Date.now()-since.getTime();if(ms<0){cnt.textContent='That date is in the future.';return}
+    cnt.textContent=Math.floor(ms/864e5)+' days, '+Math.floor(ms/36e5)%24+' hours, '+Math.floor(ms/6e4)%60+' minutes, '+Math.floor(ms/1e3)%60+' seconds of friendship'}
+  ct();setInterval(ct,1000);
+  window.addEventListener('resize',function(){
+  });
+  var ob=document.getElementById('open'),lt=document.getElementById('letter');
+  ob.addEventListener('click',function(){var o=lt.classList.toggle('open');lt.setAttribute('aria-hidden',String(!o));ob.textContent=o?'Close the letter':'Open your letter'});
+})();
+</script>
+</body>
+</html>
